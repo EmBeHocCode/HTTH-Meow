@@ -1,0 +1,86 @@
+name: Build Unity Windows EXE
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-windows
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Check project and remote license
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate native project source
+        run: node tools/unity/verify-project.mjs
+      - name: Require remote build credentials
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        shell: bash
+        run: |
+          missing=0
+          for name in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing repository Actions secret: $name. See docs/unity-windows-build.md."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+  build:
+    name: Unity 2022.3.27f1 Windows 64-bit IL2CPP
+    needs: preflight
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build original Unity client
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: client/unity/Prj_Unity_Htth
+          unityVersion: 2022.3.27f1
+          targetPlatform: StandaloneWindows64
+          buildName: HTTH-Meow
+          buildsPath: build
+          buildMethod: MeowWindowsBuild.Build
+          versioning: None
+          customImage: unityci/editor:windows-2022.3.27f1-windows-il2cpp-3
+      - name: Check executable and required Unity runtime files
+        run: node tools/unity/verify-build.mjs build/StandaloneWindows64
+      - name: Upload playable Windows folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: HTTH-Meow-Windows-${{ github.sha }}
+          path: build/StandaloneWindows64/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve build report if compilation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HTTH-Meow-build-report-${{ github.sha }}
+          path: build/StandaloneWindows64/build-info.json
+          if-no-files-found: ignore
+          retention-days: 7

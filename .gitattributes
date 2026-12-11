@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+# Runtime game data and the original SQL dump must retain their exact bytes.
+/data/** -text
+/database/*.sql -text
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.exe binary
+*.dll binary
+*.jar binary
+*.assets binary
+*.resource binary
+*.resS binary

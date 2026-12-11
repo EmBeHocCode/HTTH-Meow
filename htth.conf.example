@@ -1,0 +1,8 @@
+port: 2239
+mysql-host: localhost
+mysql-user: root
+mysql-password:
+mysql-database: haitacmeow
+debug: false
+exp: 2
+serveradmin: false

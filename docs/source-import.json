@@ -1,0 +1,72 @@
+{
+  "importDate": "2026-12-11",
+  "repository": "EmBeHocCode/HTTH-Meow",
+  "groups": {
+    "src": {
+      "files": 358,
+      "bytes": 4960311
+    },
+    "data": {
+      "files": 67381,
+      "bytes": 222903899
+    },
+    "client": {
+      "files": 833,
+      "bytes": 49648177
+    },
+    "database": {
+      "files": 2,
+      "bytes": 1376544
+    }
+  },
+  "sql": {
+    "file": "database/haitacmeow.sql",
+    "tables": [
+      "accounts",
+      "boss",
+      "clan",
+      "fashiontemplate",
+      "giftcode",
+      "item3",
+      "item4",
+      "item4_info",
+      "item7",
+      "item8",
+      "itemhair",
+      "itemoption",
+      "itemsell",
+      "maps",
+      "market",
+      "mobs",
+      "parts",
+      "pet_template",
+      "players",
+      "quests",
+      "shoptichluy",
+      "skill"
+    ],
+    "sha256": "2c5c16645b8478945d4f4d5d3d65ef67186a58e2464862fb017a7c374740bb2f"
+  },
+  "sourceEdits": [
+    {
+      "file": "src/main/java/core/Manager.java",
+      "change": "Removed hardcoded fallback database password; actual configuration stays local."
+    },
+    {
+      "file": "src/main/java1/core/Manager.java",
+      "change": "Removed hardcoded fallback database password; actual configuration stays local."
+    },
+    {
+      "file": "src/main/java1/java/core/Manager.java",
+      "change": "Removed hardcoded fallback database password; actual configuration stays local."
+    }
+  ],
+  "excluded": [
+    "Unity Library/Temp/Logs/obj/UserSettings and generated IDE files",
+    "Android keystore and Unity licenses",
+    "Real machine configuration htth.conf",
+    "macOS .DS_Store and __MACOSX metadata",
+    "Web rewrite, Supabase/Worker configuration, Node caches and previous build output",
+    "Three existing legacy-client error.log crash reports"
+  ]
+}

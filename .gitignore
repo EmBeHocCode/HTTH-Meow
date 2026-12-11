@@ -1,0 +1,37 @@
+# Local server configuration and credentials
+/htth.conf
+.env
+.env.*
+!.env.example
+**/*.keystore
+**/*.jks
+**/*.ulf
+**/*.alf
+**/*.p12
+**/*.pfx
+**/*.pem
+**/*.key
+
+# Generated server/native builds and local tools
+/target/
+/build/
+/.local/
+/node_modules/
+*.log
+
+# Unity import caches and machine-specific IDE settings
+/client/unity/Prj_Unity_Htth/[Ll]ibrary/
+/client/unity/Prj_Unity_Htth/[Tt]emp/
+/client/unity/Prj_Unity_Htth/[Oo]bj/
+/client/unity/Prj_Unity_Htth/[Ll]ogs/
+/client/unity/Prj_Unity_Htth/[Uu]ser[Ss]ettings/
+/client/unity/Prj_Unity_Htth/[Bb]uild/
+/client/unity/Prj_Unity_Htth/[Bb]uilds/
+/client/unity/Prj_Unity_Htth/.vs/
+/client/unity/Prj_Unity_Htth/*.csproj
+/client/unity/Prj_Unity_Htth/*.sln
+
+# OS metadata
+.DS_Store
+Thumbs.db
+__MACOSX/
