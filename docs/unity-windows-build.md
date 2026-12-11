@@ -40,7 +40,8 @@ license của người khác hoặc tự trích thông tin đăng nhập từ d�
 Repo mới `EmBeHocCode/HTTH-Meow` có bộ Actions Secrets riêng. `UNITY_LICENSE` đã được lưu vào repo mới để tiếp tục công việc build. Chủ tài khoản cần tự thêm `UNITY_EMAIL` và `UNITY_PASSWORD` trực tiếp trên GitHub trước khi chạy workflow. Nội dung license không được đưa vào Git hoặc log.
 
 Workflow kiểm tra secret trước và dừng trước khi tải image Unity nếu thiếu.
-Chưa bổ sung secret thì chưa thể xác minh biên dịch. Không có EXE mới ở giai đoạn này.
+Ngày 11/12/2026 đã cấu hình đủ ba secret và build thành công; xem phần kết quả
+kiểm tra bên dưới. Các secret vẫn được giữ riêng trong GitHub Actions.
 
 Workflow dùng đúng revision GameCI đã ghim, checkout dưới `.local/unity-builder`
 và điều chỉnh cấu hình chờ tiến trình cấp phép từ 5/10 giây thành 60/30 giây.
@@ -67,6 +68,23 @@ trong `HTTH-Meow_Data/data.unity3d`. Bộ kiểm tra chấp nhận dạng archiv
 này và dạng file rời. Nếu Unity đã biên dịch thành công nhưng kiểm tra đầu ra lỗi,
 workflow giữ lại một artifact `Windows-candidate` để chẩn đoán, không coi đó là bản
 đã kiểm chứng chạy được.
+
+## Kết quả kiểm tra ngày 11/12/2026
+
+[Run 48765829007](https://github.com/EmBeHocCode/HTTH-Meow/actions/runs/48765829007)
+đã thành công trên source commit `4bce33ec08c00e0222ad43321eb6a05e7512991a`.
+Unity 2022.3.27f1 đã xuất Windows x64 IL2CPP, client 1.2.7. Bộ kiểm tra xác nhận
+EXE/DLL x64, dữ liệu IL2CPP, archive UnityFS và nguồn commit; có 253 file trong
+artifact. Bản tải về đã được kiểm tra lại trên máy Windows.
+
+Đã chạy đúng EXE vừa build và quan sát màn hình đăng nhập Hải Tặc Tí Hon với nhãn
+`Ver: 1.2.7`. Log client ghi `host: 127.0.0.1`, `port: 2239`; Windows xác nhận
+kết nối TCP established từ tiến trình EXE mới tới server local đó. Server Java
+đã nạp dữ liệu từ database `haitacmeow` hiện có và lắng nghe cổng 2239.
+
+Chưa xác minh đăng nhập tài khoản, chọn nhân vật hoặc gameplay sau đăng nhập.
+Người dùng tự nhập tài khoản game cũ để kiểm tra phần này; không đưa thông tin
+đăng nhập vào source, report hoặc log bàn giao.
 
 ## Giới hạn cần biết khi chạy
 
