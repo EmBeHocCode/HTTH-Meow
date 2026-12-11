@@ -27,11 +27,13 @@ public class GlobalMessageHandler : Cmd_Message, IMessageHandler
 
     public void onConnectionFail()
     {
+        if (LiveContentUpdater.Active) { LiveContentUpdater.ConnectionFailed(); return; }
         globalLogicHandler.onConnectFail();
     }
 
     public void onDisconnected()
     {
+        if (LiveContentUpdater.Active) { LiveContentUpdater.ConnectionFailed(); return; }
         GlobalLogicHandler.onDisconnect();
     }
 
@@ -52,6 +54,9 @@ public class GlobalMessageHandler : Cmd_Message, IMessageHandler
         int[] array = new int[10] { 1, -51, 4, 48, -82, 100, -80, 24, -83, 10 };
         switch (msg.command)
         {
+            case LiveContentUpdater.Command:
+                LiveContentUpdater.Receive(msg);
+                break;
             case -102:
                 GameCanvas.readMess.danhhieu(msg);
                 break;

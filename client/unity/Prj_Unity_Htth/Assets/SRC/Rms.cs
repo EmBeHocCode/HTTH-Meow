@@ -17,6 +17,7 @@ public class Rms
 
 	public static void saveRMS(string filename, sbyte[] data)
 	{
+		filename = LiveContent.CacheKey(filename);
 		if (Thread.CurrentThread.Name == Main.mainThreadName)
 		{
 			__saveRMS("x" + mGraphics.zoomLevel + filename, data);
@@ -29,6 +30,7 @@ public class Rms
 
 	public static sbyte[] loadRMS(string filename)
 	{
+		filename = LiveContent.CacheKey(filename);
 		if (Thread.CurrentThread.Name == Main.mainThreadName)
 		{
 			return __loadRMS("x" + mGraphics.zoomLevel + filename);

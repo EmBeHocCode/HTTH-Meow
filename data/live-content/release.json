@@ -1,0 +1,16 @@
+{
+  "version": "2026.12.12.1",
+  "message": "Da bo sung co che cap nhat HUD, giao dien va anh item khi mo game.",
+  "dataRevision": "1",
+  "imageRevision": "1",
+  "hud": [
+    { "id": "player", "dx": 0, "dy": 0 },
+    { "id": "target", "dx": 0, "dy": 0 },
+    { "id": "skills", "dx": 0, "dy": 0 },
+    { "id": "buffs", "dx": 0, "dy": 0 },
+    { "id": "effects", "dx": 0, "dy": 0 },
+    { "id": "move", "dx": 0, "dy": 0 },
+    { "id": "server", "dx": 0, "dy": 0 }
+  ],
+  "files": []
+}

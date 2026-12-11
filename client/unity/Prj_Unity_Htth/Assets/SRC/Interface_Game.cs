@@ -437,8 +437,8 @@ public class Interface_Game
 		if (GameCanvas.isTouch)
 		{
 			wSkill = 32;
-			xPointMove = 55;
-			yPointMove = MotherCanvas.h - 55;
+			xPointMove = 55 + LiveContent.X("move");
+			yPointMove = MotherCanvas.h - 55 + LiveContent.Y("move");
 			imgMove = new mImage[2];
 			for (int i = 0; i < imgMove.Length; i++)
 			{
@@ -492,6 +492,8 @@ public class Interface_Game
 			QuickMenu.imgTamGiac = mImage.createImage("/point/tamgiac.png");
 		}
 		loadPosLoL();
+		xInfoServer += LiveContent.X("server");
+		yInfoServer += LiveContent.Y("server");
 		setPosSkill();
 		setYTouch();
 	}
@@ -509,6 +511,8 @@ public class Interface_Game
 			mPosOther[5][0] = 71;
 			xNumMess = 43;
 		}
+		mPosOther[0][0] += LiveContent.X("player");
+		mPosOther[0][1] = 3 + LiveContent.Y("player");
 	}
 
 	public void loadPosLoL()
@@ -989,6 +993,8 @@ public class Interface_Game
 
 	public static void paintInfoPlayer(mGraphics g, int x, int y, bool isborder, mFont fontLv)
 	{
+		x += LiveContent.X("player");
+		y += LiveContent.Y("player");
 		if (GameCanvas.isTaiTho)
 		{
 			x += 5;
@@ -1302,12 +1308,12 @@ public class Interface_Game
 	{
 		if (GameScreen.objFocus != null && !GameScreen.objFocus.returnAction() && (GameScreen.objFocus.name.Length > 0 || GameScreen.objFocus.isNPC_Area() == 99))
 		{
-			int num = xFocus - 2;
+			int num = xFocus - 2 + LiveContent.X("target");
 			if (GameCanvas.isTaiTho)
 			{
 				num -= 5;
 			}
-			int yp = 4 + GameScreen.h12plus;
+			int yp = 4 + GameScreen.h12plus + LiveContent.Y("target");
 			GameScreen.objFocus.paintInfoFocus(g, num, yp);
 		}
 	}
@@ -2274,6 +2280,10 @@ public class Interface_Game
 		}
 		yBeginCombo = yInfoServer + 40;
 		xBeginCombo = MotherCanvas.w / 2;
+		LiveContent.Move(mPosKillCur, "skills");
+		LiveContent.Move(mPosKillSub, "skills");
+		LiveContent.Move(mPosKillBuff, "buffs");
+		LiveContent.Move(mPosEffCurrent, "effects");
 	}
 
 	public static void setPosTouch()

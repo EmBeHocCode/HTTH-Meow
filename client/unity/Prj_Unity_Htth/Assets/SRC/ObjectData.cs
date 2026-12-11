@@ -134,6 +134,8 @@ public class ObjectData
 
 	public static mImage getFromRms(short id, int typeImage, MyHashTable myhash)
 	{
+		mImage patched = LiveContent.Icon(id + typeImage);
+		if (patched != null) return patched;
 		mImage mImage2 = null;
 		sbyte[] array = null;
 		if (GameMidlet.DEVICE == 4 || (GameMidlet.DEVICE != 0 && typeImage == 24000))

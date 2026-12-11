@@ -200,6 +200,7 @@ public class SaveRms
 		GlobalService.VerImageSave = loadVer("VerdataImageSave");
 		GlobalService.VerNamePotionQuest = loadVer("VerdataNamePotionquest");
 		GlobalService.VerDataUpgrade = loadVer("VerdataUpgradeSave");
+		GlobalService.verPotionClan = loadVer("VerdataPotionClan");
 	}
 
 	public void saveHotKey()

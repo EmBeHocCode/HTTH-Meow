@@ -310,6 +310,16 @@ public class GameCanvas : MotherCanvas, IActionListener
 			mFont.loadmFont();
 			isLoadFont = true;
 		}
+		if (!isLoadFont)
+		{
+			mFont.loadmFont();
+			isLoadFont = true;
+		}
+		LiveContentUpdater.Begin(this);
+	}
+
+	public void beginInitialImages()
+	{
 		sbyte[] array2 = CRes.loadRMS("Main_Load_Image_Android_OK");
 		string text = string.Empty;
 		if (array2 != null)

@@ -30,6 +30,8 @@ public class mImage
 
 	public static mImage createImage(string url)
 	{
+		mImage patched = LiveContent.Ui(url);
+		if (patched != null) return patched;
 		mSystem.outz("vào load image=" + url);
 		mImage mImage2 = new mImage();
 		try
@@ -71,6 +73,8 @@ public class mImage
 
 	public static mImage createImageAll(string url)
 	{
+		mImage patched = LiveContent.Ui(url);
+		if (patched != null) return patched;
 		mImage mImage2 = new mImage();
 		try
 		{

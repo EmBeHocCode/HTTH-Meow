@@ -25,6 +25,8 @@ jobs:
           cache: maven
       - name: Compile and package original Java server
         run: mvn -B -ntp verify
+      - name: Validate live content publisher and Java repository
+        run: node tools/content/test.mjs --server-only
       - name: Upload server JAR
         uses: actions/upload-artifact@v4
         with:

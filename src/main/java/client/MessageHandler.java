@@ -21,6 +21,10 @@ public class MessageHandler {
 
     public void process_msg(Message m) throws IOException {
         switch (m.cmd) {
+            case LiveContentService.COMMAND: {
+                LiveContentService.handle(conn, m);
+                break;
+            }
             case -86: {
                 if (conn.p != null) {
                     Wanted_Chest.process(conn.p, m);

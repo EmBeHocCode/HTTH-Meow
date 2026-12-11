@@ -5464,10 +5464,8 @@ public class ReadMessenge : AvMain
             short num8 = msg.reader().readShort();
             if (num8 != GlobalService.VerImageSave)
             {
-                if (GlobalService.VerImageSave != -1)
-                {
-                    GameMidlet.delRMS();
-                }
+                // Image caches are namespaced by content revision and this server version.
+                // Never clear saved accounts, hotkeys or all RMS files for an image update.
                 GlobalService.VerImageSave = num8;
                 SaveRms.saveVer(GlobalService.VerImageSave, "VerdataImageSave");
             }

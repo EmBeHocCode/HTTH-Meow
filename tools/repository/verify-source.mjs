@@ -21,8 +21,16 @@ for (const file of tracked) {
   assert.notEqual(file, 'htth.conf', 'Real server credentials must stay local');
 }
 const receipt = JSON.parse(await readFile('docs/source-import.json', 'utf8'));
+// Keep the original import receipt immutable. These reviewed additions are maintained after the import;
+// content-addressed releases have their own publisher/hash validation and may grow on each publication.
+const maintainedAdditions = new Set([
+  'src/main/java/core/LiveContentRepository.java', 'src/main/java/core/LiveContentService.java',
+  'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContent.cs', 'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContent.cs.meta',
+  'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContentPackage.cs', 'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContentPackage.cs.meta'
+]);
+for (const file of maintainedAdditions) assert.ok(tracked.includes(file), `Maintained source file must stay tracked: ${file}`);
 for (const group of ['src', 'data', 'client']) {
-  const count = tracked.filter(file => file.startsWith(`${group}/`)).length;
+  const count = tracked.filter(file => file.startsWith(`${group}/`) && !maintainedAdditions.has(file) && !file.startsWith('data/live-content/')).length;
   assert.equal(count, receipt.groups[group].files, `Source file inventory differs: ${group}; update the import receipt after intended changes`);
 }
 for (const edit of receipt.sourceEdits) {
