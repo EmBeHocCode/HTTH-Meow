@@ -112,6 +112,7 @@ public static class ClientHarness {
         Check(LiveContent.CacheKey("MAIN_user_pass")=="MAIN_user_pass","Account key was modified");
         Check(LiveContent.CacheKey("MAIN_user_last")=="MAIN_user_last","Last account was modified");
         Check(LiveContent.CacheKey("SUB_TYPETOUCH")=="SUB_TYPETOUCH","Player settings were modified");
+        Check(LiveContent.CacheKey("Main_Image__interface_info.png")=="Main_Image__interface_info.png","Legacy bulk UI fallback was hidden");
         Check(LiveContent.CacheKey("MAIN_dataPotion").StartsWith("LC_1_"),"Item data cache not versioned");
         Check(LiveContent.CacheKey("MAIN_VerdataPotion").StartsWith("LC_1_"),"Item version cache not versioned");
         Check(LiveContent.Ui("/interface/test.png")!=null && LiveContent.Icon(2456)!=null,"Patched asset lookup failed");

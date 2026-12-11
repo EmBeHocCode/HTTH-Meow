@@ -14,7 +14,9 @@ public static class LiveContent
     public static string CacheKey(string key)
     {
         string name = key.StartsWith("MAIN_", StringComparison.Ordinal) ? key.Substring(5) : key;
-        bool image = name.StartsWith("SUB_image", StringComparison.Ordinal) || name.StartsWith("Main_Image", StringComparison.Ordinal)
+        // The legacy bulk UI bundle is a fallback, not a complete new release. Keep it available:
+        // patches override only their own named PNGs before mImage consults this old RMS bundle.
+        bool image = name.StartsWith("SUB_image", StringComparison.Ordinal)
             || name.StartsWith("dataeff_SKILL", StringComparison.Ordinal) || name == "VerdataImageSave";
         bool data = name.StartsWith("Verdata", StringComparison.Ordinal) || name == "dataMon" || name == "dataPotion" || name == "dataAttri"
             || name == "dataNameMap" || name == "dataNamePotionquest" || name == "dataUpgradeSave" || name == "dataPotionClan" || name == "dataCharPart";

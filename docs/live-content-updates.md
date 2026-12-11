@@ -55,6 +55,8 @@ Thêm item cùng loại đã được hỗ trợ: cập nhật bảng SQL/templa
 
 Cache ảnh, bảng item và phiên bản được đặt trong namespace riêng. Tài khoản đã nhớ, hotkey và tùy chọn cá nhân vẫn dùng khóa RMS cũ. Thay phiên bản ảnh từ server không còn gọi xóa toàn bộ RMS.
 
+Gói ảnh UI tải sẵn theo cơ chế 1.2.7 cũ vẫn giữ làm nguồn dự phòng. PNG có trong gói cập nhật được ưu tiên trước nguồn này; không đổi namespace của toàn bộ gói UI cũ vì manifest mới có thể chỉ thay một vài ảnh.
+
 ## Toàn vẹn, tải lỗi và quay lui
 
 Giới hạn: manifest 48 KiB, tối đa 256 ảnh, mỗi ảnh 4 MiB, cả gói 32 MiB; truyền từng đoạn 24 KiB. Client kiểm kích thước, SHA-256 và PNG, đồng thời thử giải mã ảnh bằng Unity trước khi lưu. Chỉ tạo commit sau khi đủ tài nguyên đúng zoom. Mất mạng hoặc hash sai giữ nguyên gói đang dùng. Lúc mở game, nếu gói mới nhất trên máy bị hỏng thì tìm gói hoàn chỉnh trước đó. Server cũ không hiểu giao thức mới sẽ rơi về bản đã có sau thời hạn kiểm tra 6 giây.
