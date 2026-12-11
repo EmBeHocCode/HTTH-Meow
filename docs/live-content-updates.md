@@ -59,7 +59,7 @@ Gói ảnh UI tải sẵn theo cơ chế 1.2.7 cũ vẫn giữ làm nguồn dự
 
 ## Toàn vẹn, tải lỗi và quay lui
 
-Giới hạn: manifest 48 KiB, tối đa 256 ảnh, mỗi ảnh 4 MiB, cả gói 32 MiB; truyền từng đoạn 24 KiB. Client kiểm kích thước, SHA-256 và PNG, đồng thời thử giải mã ảnh bằng Unity trước khi lưu. Chỉ tạo commit sau khi đủ tài nguyên đúng zoom. Mất mạng hoặc hash sai giữ nguyên gói đang dùng. Lúc mở game, nếu gói mới nhất trên máy bị hỏng thì tìm gói hoàn chỉnh trước đó. Server cũ không hiểu giao thức mới sẽ rơi về bản đã có sau thời hạn kiểm tra 6 giây.
+Giới hạn phát hành: manifest 28 KiB để tương thích bộ đọc UTF của client gốc, tối đa 256 ảnh (số thực tế còn phụ thuộc dung lượng manifest), mỗi ảnh 4 MiB, cả gói 32 MiB; truyền từng đoạn 24 KiB. Client kiểm kích thước, SHA-256 và PNG, đồng thời thử giải mã ảnh bằng Unity trước khi lưu. Chỉ tạo commit sau khi đủ tài nguyên đúng zoom. Mất mạng hoặc hash sai giữ nguyên gói đang dùng. Lúc mở game, nếu gói mới nhất trên máy bị hỏng thì tìm gói hoàn chỉnh trước đó. Server cũ không hiểu giao thức mới sẽ rơi về bản đã có sau thời hạn kiểm tra 6 giây.
 
 SHA-256 phát hiện thay đổi/hỏng dữ liệu, không thay thế chữ ký nhà phát hành hoặc mã hóa đường truyền. Cơ chế dùng đúng kết nối game hiện có. Khi đưa bản WebGL lên Internet, kết nối nội dung cần đi qua WebSocket bảo mật cùng game.
 

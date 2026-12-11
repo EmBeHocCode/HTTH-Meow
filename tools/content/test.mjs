@@ -69,6 +69,11 @@ await saveConfig(secondConfig);
 await assert.rejects(()=>publish({workspace}));
 assert.equal(await readFile(path.join(published,'current.txt'),'utf8'),currentBefore);
 await writeFile(path.join(published,'art/ui.png'),imageB);
+// A manifest which writeUTF can send but legacy Unity readUTF cannot read must never be published.
+await saveConfig({...secondConfig,files:Array.from({length:256},(_,index)=>({...secondConfig.files[1],icon:index,path:'/icons/'+index+'.png'}))});
+await assert.rejects(()=>publish({workspace}), /legacy client UTF limit/);
+assert.equal(await readFile(path.join(published,'current.txt'),'utf8'),currentBefore);
+await saveConfig(secondConfig);
 await writeFile(path.join(published,'next.txt'),second.release+'\n');
 await writeFile(path.join(published,'current.txt'),first.release+'\n');
 await writeFile(path.join(published,'corrupt-object.txt'),path.join(published,'objects',second.manifest.files[0].sha256+'.png'));

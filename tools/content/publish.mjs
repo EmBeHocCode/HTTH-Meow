@@ -52,7 +52,9 @@ export async function publish({workspace = root, configFile = 'data/live-content
     hud: config.hud.map(({id,dx,dy})=>({id,dx,dy})), files};
   const manifest = {...core, release: sha256(JSON.stringify(core))};
   const json = JSON.stringify(manifest);
-  if (Buffer.byteLength(json) > 48*1024) throw Error('Manifest exceeds 48 KiB.');
+  // The original Unity myReader.readUTF() reads a signed 16-bit byte count.
+  // Keep room for Java modified-UTF encoding of the short release note as well.
+  if (Buffer.byteLength(json) > 28*1024) throw Error('Manifest exceeds the legacy client UTF limit (28 KiB).');
   await mkdir(path.join(outputRoot,'objects'), {recursive:true});
   await mkdir(path.join(outputRoot,'releases'), {recursive:true});
   for (const [hash, bytes] of objects) {

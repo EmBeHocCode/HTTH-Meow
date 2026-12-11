@@ -14,7 +14,8 @@ import org.json.simple.JSONValue;
 /** Immutable, public game assets only. No account/SQL/config files are reachable through this repository. */
 public final class LiveContentRepository {
     public static final int CHUNK_SIZE = 24 * 1024;
-    public static final int MAX_MANIFEST = 48 * 1024;
+    // Legacy Unity readUTF uses a signed short; packets must stay below 32768 encoded bytes.
+    public static final int MAX_MANIFEST = 28 * 1024;
     private final Path root;
 
     public LiveContentRepository(Path directory) { root = directory.toAbsolutePath().normalize(); }
