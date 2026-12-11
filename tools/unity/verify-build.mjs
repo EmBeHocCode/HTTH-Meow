@@ -22,8 +22,22 @@ for (const name of ['HTTH-Meow.exe', 'UnityPlayer.dll', 'GameAssembly.dll']) {
   assert.equal(bytes.toString('ascii', pe, pe + 4), 'PE\0\0', `${name}: missing PE header`);
   assert.equal(bytes.readUInt16LE(pe + 4), 0x8664, `${name}: expected Windows x64`);
 }
-for (const name of ['HTTH-Meow_Data/globalgamemanagers', 'HTTH-Meow_Data/il2cpp_data/Metadata/global-metadata.dat']) {
+for (const name of ['HTTH-Meow_Data/boot.config', 'HTTH-Meow_Data/il2cpp_data/Metadata/global-metadata.dat']) {
   assert.ok((await stat(path.join(root, name))).size > 0, `Missing or empty runtime data: ${name}`);
+}
+
+// CompressWithLz4HC packs globalgamemanagers and scene/resource content into
+// data.unity3d. Requiring the loose file rejects a valid compressed player.
+let looseManagers = false;
+try {
+  looseManagers = (await stat(path.join(root, 'HTTH-Meow_Data/globalgamemanagers'))).size > 0;
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+if (!looseManagers) {
+  const archive = await readFile(path.join(root, 'HTTH-Meow_Data/data.unity3d'));
+  assert.ok(archive.length > 32, 'Missing or empty compressed Unity player content');
+  assert.equal(archive.toString('ascii', 0, 8), 'UnityFS\0', 'Unexpected compressed Unity archive signature');
 }
 
 async function checksums(directory) {

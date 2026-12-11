@@ -62,6 +62,12 @@ Nếu vẫn lỗi, workflow chỉ in những dòng chẩn đoán liên quan đã
 `node tools/unity/verify-build.mjs <thu-muc-da-giai-nen>` kiểm tra định dạng Windows x64,
 report, DLL và dữ liệu IL2CPP. Bước này không thay thế việc chạy EXE và đăng nhập thử.
 
+Build dùng `CompressWithLz4HC`, nên các file scene và `globalgamemanagers` được gói
+trong `HTTH-Meow_Data/data.unity3d`. Bộ kiểm tra chấp nhận dạng archive UnityFS
+này và dạng file rời. Nếu Unity đã biên dịch thành công nhưng kiểm tra đầu ra lỗi,
+workflow giữ lại một artifact `Windows-candidate` để chẩn đoán, không coi đó là bản
+đã kiểm chứng chạy được.
+
 ## Giới hạn cần biết khi chạy
 
 Client hiện dùng TCP của server Java gốc, mặc định `127.0.0.1:2239` ở logic kết nối

@@ -63,6 +63,7 @@ jobs:
         shell: pwsh
         run: ./tools/unity/configure-builder.ps1 .local/unity-builder
       - name: Build original Unity client
+        id: unity
         uses: ./.local/unity-builder
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -86,6 +87,14 @@ jobs:
           path: build/StandaloneWindows64/
           if-no-files-found: error
           retention-days: 7
+      - name: Preserve compiled player for diagnosis if validation fails
+        if: failure() && steps.unity.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: HTTH-Meow-Windows-candidate-${{ github.sha }}
+          path: build/StandaloneWindows64/
+          if-no-files-found: error
+          retention-days: 1
       - name: Preserve build report if compilation fails
         if: failure()
         uses: actions/upload-artifact@v4
