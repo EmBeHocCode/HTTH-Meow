@@ -12,5 +12,19 @@
     { "id": "move", "dx": 0, "dy": 0 },
     { "id": "server", "dx": 0, "dy": 0 }
   ],
-  "files": []
+  "files": [
+    {
+      "kind": "ui",
+      "path": "/new/menu.png",
+      "zoom": 2,
+      "source": "client/unity/Prj_Unity_Htth/Assets/Resources/res/x2/new/menu.png"
+    },
+    {
+      "kind": "icon",
+      "path": "/icons/2000.png",
+      "icon": 2000,
+      "zoom": 2,
+      "source": "data/icon/x2/2000.png"
+    }
+  ]
 }

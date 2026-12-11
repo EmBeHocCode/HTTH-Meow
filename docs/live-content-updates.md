@@ -2,6 +2,8 @@
 
 Client kiểm tra gói nội dung qua kết nối TCP game hiện có (`-110`), trước khi nạp giao diện. Không cần mở thêm cổng tải tài nguyên. Bản EXE nền phải được build và cài một lần để có trình cập nhật; EXE cũ không tự có code này. Chưa chuyển project sang WebGL: khi chuyển cần hoàn thành lớp kết nối WebSocket như tài liệu Windows đã nêu.
 
+Gói mặc định kèm hai ảnh gốc ở zoom 2 (menu và icon 2000) để kiểm chứng việc tải/giải mã PNG trên EXE thật. Nội dung ảnh giữ nguyên như bản gốc; các độ lệch HUD mặc định đều bằng 0.
+
 ## Phát hành cập nhật
 
 1. Sửa `data/live-content/release.json`: tăng `version`, ghi `message`, chỉnh `hud`. Giá trị `dx`, `dy` là độ lệch so với vị trí gốc, tính theo pixel logic, giới hạn -256 đến 256. Giữ bằng 0 để dùng bố cục hiện tại.
