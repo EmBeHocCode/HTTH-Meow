@@ -42,6 +42,13 @@ Repo mới `EmBeHocCode/HTTH-Meow` có bộ Actions Secrets riêng. `UNITY_LICEN
 Workflow kiểm tra secret trước và dừng trước khi tải image Unity nếu thiếu.
 Chưa bổ sung secret thì chưa thể xác minh biên dịch. Không có EXE mới ở giai đoạn này.
 
+Workflow dùng đúng revision GameCI đã ghim, checkout dưới `.local/unity-builder`
+và điều chỉnh cấu hình chờ tiến trình cấp phép từ 5/10 giây thành 60/30 giây.
+Lần build đầu đã đăng nhập Unity thành công nhưng dừng ở `exit 199` sau 5 giây
+chờ kênh LicensingClient trong container Windows. Các giá trị mới tương ứng
+[mặc định Unity cho Editor 2020.3 trở lên](https://docs.unity.com/en-us/licensing-server/client-config).
+Nếu vẫn lỗi, workflow chỉ in những dòng chẩn đoán liên quan đã lọc thông tin nhạy cảm.
+
 ## Kiểm tra và lấy bản build
 
 1. Chạy `node tools/unity/verify-project.mjs` để kiểm tra cấu hình source.

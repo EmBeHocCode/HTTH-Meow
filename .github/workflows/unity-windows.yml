@@ -52,8 +52,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Fetch pinned Unity builder
+        uses: actions/checkout@v4
+        with:
+          repository: game-ci/unity-builder
+          ref: 4423ee75828dff56037d1d1cfdac6b68e3a6ba00
+          path: .local/unity-builder
+          persist-credentials: false
+      - name: Allow licensing client to finish starting in Windows container
+        shell: pwsh
+        run: ./tools/unity/configure-builder.ps1 .local/unity-builder
       - name: Build original Unity client
-        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4
+        uses: ./.local/unity-builder
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
