@@ -31,6 +31,10 @@ async function walk(dir) {
 const files = (await Promise.all(['Assets', 'Packages', 'ProjectSettings'].map(dir => walk(path.join(root, dir))))).flat();
 for (const file of files) {
   assert.ok(!/\.(?:keystore|jks|p12|pfx|pem|key|ulf|alf)$/i.test(file), `Private credential file in project: ${file}`);
+  if (file.endsWith('.meta')) {
+    const metadata = await readFile(file, 'utf8');
+    assert.ok(/^guid: [a-f0-9]{32}\s*$/m.test(metadata), `Unity metadata GUID must have exactly 32 hexadecimal characters: ${path.relative(root, file)}`);
+  }
 }
 console.log(`Native source checks passed: ${files.length} files, Unity 2022.3.27f1, client 1.2.7, Windows IL2CPP.`);
 console.log('These checks validate source configuration; Unity compilation and EXE launch still need a licensed builder.');

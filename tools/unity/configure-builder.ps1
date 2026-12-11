@@ -1,5 +1,7 @@
 param([Parameter(Mandatory=$true)][string]$BuilderPath)
 $ErrorActionPreference = 'Stop'
+$beeCache = Join-Path $env:GITHUB_WORKSPACE 'Library/bee_cache'
+New-Item -ItemType Directory -Path $beeCache -Force | Out-Null
 $builderRoot = (Resolve-Path -LiteralPath $BuilderPath).Path
 $configPath = Join-Path $builderRoot 'dist/unity-config/services-config.json.template'
 $config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json

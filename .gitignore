@@ -15,6 +15,7 @@
 # Generated server/native builds and local tools
 /target/
 /build/
+/Library/
 /.local/
 /node_modules/
 *.log
