@@ -27,7 +27,7 @@ jobs:
         run: mvn -B -ntp verify
       - name: Validate live content publisher and Java repository
         run: node tools/content/test.mjs --server-only
-      - name: Verify inventory limits, paid expansions and legacy client packets
+      - name: Verify inventory, paid expansions, DIAL learning and legacy client packets
         run: node tools/inventory/test.mjs
       - name: Upload server JAR
         uses: actions/upload-artifact@v4

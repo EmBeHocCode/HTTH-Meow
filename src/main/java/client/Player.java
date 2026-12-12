@@ -127,6 +127,8 @@ public class Player {
     public int[] data_yesno;
     public int pendingChestCapacity = -1;
     public long pendingChestExpansionUntil;
+    public int pendingDialLearningFee = -1;
+    public long pendingDialLearningUntil;
     public int[] map_tele;
     public int id_map_save = 1;
     public boolean wait_change_map;

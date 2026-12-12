@@ -61,8 +61,10 @@ assert.ok(session.includes('[10000000,10000,10000,0,0,0,0,0,7,0,0,0,60,60]'), 'C
 await mkdir('.local/inventory-tests', {recursive: true});
 const testClasses = await mkdtemp(path.join(root, '.local/inventory-tests/run-'));
 run(javac, ['--release', '17', '-encoding', 'UTF-8', '-cp', [classes, dependencyJar].join(path.delimiter), '-d', testClasses,
-  'tools/inventory/tests/Session.java', 'tools/inventory/tests/SQL.java', 'tools/inventory/tests/InventoryHarness.java']);
+  'tools/inventory/tests/Session.java', 'tools/inventory/tests/SQL.java', 'tools/inventory/tests/InventoryHarness.java',
+  'tools/inventory/tests/DialProfessionHarness.java']);
 run(await javaTool('java'), ['-cp', [testClasses, classes, dependencyJar].join(path.delimiter), 'client.InventoryHarness']);
+run(await javaTool('java'), ['-cp', [testClasses, classes, dependencyJar].join(path.delimiter), 'client.DialProfessionHarness']);
 
 if (process.argv.includes('--package')) {
   assert.ok(compile, '--package requires --compile');

@@ -685,6 +685,10 @@ public class MenuController {
                             Rebuild_Item.show_table(p, 10);
                             break;
                         }
+                        case 5: {
+                            Learn_Skill.request_dial_learning(p);
+                            break;
+                        }
                     }
                     break;
                 }
@@ -893,7 +897,7 @@ public class MenuController {
                 case -140: { // wipper
                     if (index == 0) {
                         send_dynamic_menu(p, 980, "WIPPER", new String[]{"Ghép sách công thức", "Ghép vỏ ốc",
-                            "Chế tạo dial", "Cường hóa dial", "Đục lỗ dial"}, null);
+                            "Chế tạo dial", "Cường hóa dial", "Đục lỗ dial", "Học nghề Chế tạo DIAL"}, null);
                     } else if (index == 1) {
                         if (p.party == null || p.party.list.size() != 2
                                 || !p.party.list.get(0).name.equals(p.name)) {

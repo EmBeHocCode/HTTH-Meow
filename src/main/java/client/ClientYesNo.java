@@ -23,6 +23,10 @@ public class ClientYesNo {
             InventoryExpansion.confirmChest(p, value == 0);
             return;
         }
+        if (id == Learn_Skill.DIAL_LEARN_CONFIRM_ID) {
+            Learn_Skill.confirm_dial_learning(p, value == 0);
+            return;
+        }
         // System.out.println("id " + id);
         // System.out.println("value " + value);
         if (id == 38 && p.data_yesno != null && p.data_yesno.length == 1) {
@@ -479,42 +483,6 @@ public class ClientYesNo {
                         });
                         map_boss.start_map();
                         Map.add_map_plus(map_boss);
-                    }
-                    break;
-                }
-                case 55: {
-                    Skill_info sk_select = null;
-                    for (int i = 0; i < p.skill_point.size(); i++) {
-                        if (p.skill_point.get(i).temp.indexSkillInServer >= 661
-                                && p.skill_point.get(i).temp.indexSkillInServer <= 666) {
-                            sk_select = p.skill_point.get(i);
-                            break;
-                        }
-                    }
-                    if (sk_select == null) {
-                        if (p.time_ttvt < 50) {
-                            if (p.get_ngoc() < 500) {
-                                Service.send_box_ThongBao_OK(p, "không đủ 500 ruby để có thể học");
-                                p.data_yesno = null;
-                                p.map_tele = null;
-                                return;
-                            }
-                            p.update_ngoc(-500);
-                            p.update_money();
-                        }
-                        //
-                        sk_select = new Skill_info();
-                        sk_select.exp = 0;
-                        sk_select.temp = Skill_Template.get_temp(661, 0);
-                        sk_select.lvdevil = 0;
-                        sk_select.devilpercent = 0;
-                        p.skill_point.add(sk_select);
-                        p.send_skill();
-                        p.update_info_to_all();
-                        Service.send_box_ThongBao_OK(p,
-                                "Học thành công kỹ năng chế tạo dial cấp 1");
-                    } else {
-                        Service.send_box_ThongBao_OK(p, "Đã học kỹ năng này rồi");
                     }
                     break;
                 }
