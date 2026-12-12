@@ -125,6 +125,8 @@ public class Player {
     public DateTime date;
     public Party party;
     public int[] data_yesno;
+    public int pendingChestCapacity = -1;
+    public long pendingChestExpansionUntil;
     public int[] map_tele;
     public int id_map_save = 1;
     public boolean wait_change_map;
@@ -219,6 +221,9 @@ public class Player {
             time_nvl = Integer.parseInt(js.get(9).toString());
             time_ttvt = Byte.parseByte(js.get(10).toString());
             wanted_price = Integer.parseInt(js.get(11).toString());
+            // Old characters already had 127/100 unlocked. New characters save 60/60.
+            int bagCapacity = Item.savedCapacity(js, false);
+            int boxCapacity = Item.savedCapacity(js, true);
             js.clear();
             this.wanted_chest = new Wanted_Chest[2];
             js = (JSONArray) JSONValue.parse(rs.getString("wanted_chest"));
@@ -339,8 +344,10 @@ public class Player {
             js.clear();
             //
             item = new Item(this);
-            item.bag3 = new Item_wear[item.max_bag];
-            item.box3 = new Item_wear[item.max_box];
+            item.max_bag = Math.max(Item.DEFAULT_CAPACITY, Math.min(Item.BAG_LIMIT, bagCapacity));
+            item.max_box = Math.max(Item.DEFAULT_CAPACITY, Math.min(Item.BOX_LIMIT, boxCapacity));
+            item.bag3 = new Item_wear[Item.BAG_LIMIT];
+            item.box3 = new Item_wear[Item.BOX_LIMIT];
             item.it_body = new Item_wear[8];
             item.bag47 = new ArrayList<>();
             item.box47 = new ArrayList<>();
@@ -353,8 +360,9 @@ public class Player {
                 JSONArray js2 = (JSONArray) JSONValue.parse(js.get(i).toString());
                 Item_wear temp = new Item_wear();
                 Item.readUpdateItem(js2.toString(), temp);
-                if (temp.index < item.bag3.length) {
+                if (temp.index >= 0 && temp.index < item.bag3.length) {
                     item.bag3[temp.index] = temp;
+                    item.max_bag = Math.max(item.max_bag, temp.index + 1);
                 }
             }
             js.clear();
@@ -373,8 +381,9 @@ public class Player {
                 JSONArray js2 = (JSONArray) JSONValue.parse(js.get(i).toString());
                 Item_wear temp = new Item_wear();
                 Item.readUpdateItem(js2.toString(), temp);
-                if (temp.index < item.box3.length) {
+                if (temp.index >= 0 && temp.index < item.box3.length) {
                     item.box3[temp.index] = temp;
+                    item.max_box = Math.max(item.max_box, temp.index + 1);
                 }
             }
             js.clear();
@@ -624,8 +633,24 @@ public class Player {
         }
     }
 
-    @SuppressWarnings("unchecked")
     public static int flush(Player p, boolean print) {
+        // Do not let autosave snapshot half of a paid expansion.
+        synchronized (p) {
+            return flush_locked(p, print);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public JSONArray inventory_point_data() {
+        JSONArray points = new JSONArray();
+        Collections.addAll(points, vang, kimcuong, vnd, bua, tichLuy, pvp_win, pvp_lose,
+                time_ship, time_can_hs, time_nvl, time_ttvt, wanted_price,
+                item.max_bag, item.max_box);
+        return points;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static int flush_locked(Player p, boolean print) {
         int result = 0;
         String query
                 = "UPDATE `players` SET `level` = ?, `date` = ?, `site` = ?, `point_inven` = ?, "
@@ -699,20 +724,7 @@ public class Player {
             //
             ps.setNString(3, js.toJSONString());
             js.clear();
-            js = new JSONArray();
-            //
-            js.add(p.vang);
-            js.add(p.kimcuong);
-            js.add(p.vnd);
-            js.add(p.bua);
-            js.add(p.tichLuy);
-            js.add(p.pvp_win);
-            js.add(p.pvp_lose);
-            js.add(p.time_ship);
-            js.add(p.time_can_hs);
-            js.add(p.time_nvl);
-            js.add(p.time_ttvt);
-            js.add(p.wanted_price);
+            js = p.inventory_point_data();
             ps.setNString(4, js.toJSONString());
             js.clear();
             js = new JSONArray();

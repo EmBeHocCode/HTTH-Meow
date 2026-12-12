@@ -10,8 +10,12 @@ import io.Message;
 import template.*;
 
 public class Item {
-    public final byte max_bag = 127;
-    public final byte max_box = 100;
+    public static final int DEFAULT_CAPACITY = 60;
+    public static final int BAG_LIMIT = 235;
+    public static final int BOX_LIMIT = 230;
+    public static final int BAG_HAMMER_ID = 416;
+    public int max_bag = DEFAULT_CAPACITY;
+    public int max_box = DEFAULT_CAPACITY;
     private final Player p;
     public Item_wear[] bag3;
     public Item_wear[] box3;
@@ -24,6 +28,14 @@ public class Item {
 
     public Item(Player p) {
         this.p = p;
+    }
+
+    public static int savedCapacity(JSONArray points, boolean chest) {
+        int position = chest ? 13 : 12;
+        int legacy = chest ? 100 : 127;
+        int limit = chest ? BOX_LIMIT : BAG_LIMIT;
+        int saved = points.size() > position ? Integer.parseInt(points.get(position).toString()) : legacy;
+        return Math.max(DEFAULT_CAPACITY, Math.min(limit, saved));
     }
 
     public void send_maxbag_Inventory() throws IOException {
@@ -52,58 +64,7 @@ public class Item {
     }
 
     private void update_bag(int type, boolean b) throws IOException {
-        Message m = new Message(-12);
-        m.writer().writeByte(0);
-        m.writer().writeByte(type);
-        switch (type) {
-            case 3: {
-                m.writer().writeByte(this.quant_item_inbag(3));
-                for (int i = 0; i < bag3.length; i++) {
-                    if (bag3[i] != null) {
-                        Item.readUpdateItem(m.writer(), bag3[i], p);
-                    }
-                }
-                break;
-            }
-            case 4:
-            case 8: {
-                m.writer().writeByte(this.quant_item_inbag(4));
-                for (int i = 0; i < bag47.size(); i++) {
-                    if (bag47.get(i).category == 4) {
-                        m.writer().writeShort(bag47.get(i).id);
-                        m.writer().writeShort(bag47.get(i).quant);
-                    }
-                }
-                break;
-            }
-            case 5: {
-                m.writer().writeByte(this.quant_item_inbag(5));
-                for (int i = 0; i < bag47.size(); i++) {
-                    if (bag47.get(i).category == 5) {
-                        m.writer().writeShort(bag47.get(i).id);
-                        m.writer().writeUTF(DataTemplate.NamePotionquest[bag47.get(i).id]);
-                        m.writer().writeShort(bag47.get(i).quant);
-                    }
-                }
-                break;
-            }
-            case 7: {
-                m.writer().writeByte(this.quant_item_inbag(7));
-                for (int i = 0; i < bag47.size(); i++) {
-                    if (bag47.get(i).category == 7) {
-                        m.writer().writeByte(bag47.get(i).id);
-                        m.writer().writeShort(bag47.get(i).quant);
-                    }
-                }
-                break;
-            }
-        }
-        if (b) {
-            p.list_msg_cache.add(m);
-        } else {
-            p.conn.addmsg(m);
-        }
-        m.cleanup();
+        send_storage(-12, type, b, bag3, bag47);
     }
 
     public void update_Inventory_box(int type, boolean b) throws IOException {
@@ -117,51 +78,54 @@ public class Item {
     }
 
     private void update_box(int type, boolean b) throws IOException {
-        Message m = new Message(-32);
-        m.writer().writeByte(0);
-        m.writer().writeByte(type);
-        switch (type) {
-            case 3: {
-                m.writer().writeByte(this.quant_item_inbox(3));
-                for (int i = 0; i < box3.length; i++) {
-                    if (box3[i] != null) {
-                        Item.readUpdateItem(m.writer(), box3[i], p);
-                    }
-                }
-                break;
+        send_storage(-32, type, b, box3, box47);
+    }
+
+    // The shipped Unity client reads bulk counts as signed bytes. Keep the first
+    // batch <= 127 and append the rest with its existing single-item opcode.
+    private void send_storage(int command, int type, boolean cached,
+            Item_wear[] equipment, List<ItemBag47> stacks) throws IOException {
+        List<byte[]> entries = new ArrayList<>();
+        if (type == 3) {
+            for (Item_wear item : equipment) {
+                if (item == null) continue;
+                Message entry = new Message(command);
+                readUpdateItem(entry.writer(), item, p);
+                entries.add(entry.getData());
+                entry.cleanup();
             }
-            case 4:
-            case 8: {
-                m.writer().writeByte(this.quant_item_inbox(4));
-                for (int i = 0; i < box47.size(); i++) {
-                    if (box47.get(i).category == 4) {
-                        m.writer().writeShort(box47.get(i).id);
-                        m.writer().writeShort(box47.get(i).quant);
-                    }
-                }
-                break;
-            }
-            case 5: {
-                m.writer().writeByte(0);
-                break;
-            }
-            case 7: {
-                m.writer().writeByte(this.quant_item_inbox(7));
-                for (int i = 0; i < box47.size(); i++) {
-                    if (box47.get(i).category == 7) {
-                        m.writer().writeByte(box47.get(i).id);
-                        m.writer().writeShort(box47.get(i).quant);
-                    }
-                }
-                break;
-            }
-        }
-        if (b) {
-            p.list_msg_cache.add(m);
         } else {
-            p.conn.addmsg(m);
+            for (ItemBag47 item : stacks) {
+                if (item.category != type || (command == -32 && type == 5)) continue;
+                Message entry = new Message(command);
+                if (type == 7) entry.writer().writeByte(item.id);
+                else entry.writer().writeShort(item.id);
+                if (type == 5) entry.writer().writeUTF(DataTemplate.NamePotionquest[item.id]);
+                entry.writer().writeShort(item.quant);
+                entries.add(entry.getData());
+                entry.cleanup();
+            }
         }
-        m.cleanup();
+        int batchSize = Math.min(entries.size(), 127);
+        Message batch = new Message(command);
+        batch.writer().writeByte(0);
+        batch.writer().writeByte(type);
+        batch.writer().writeByte(batchSize);
+        for (int i = 0; i < batchSize; i++) batch.writer().write(entries.get(i));
+        queue_storage(batch, cached);
+        for (int i = batchSize; i < entries.size(); i++) {
+            Message single = new Message(command);
+            single.writer().writeByte(1);
+            single.writer().writeByte(type);
+            single.writer().write(entries.get(i));
+            queue_storage(single, cached);
+        }
+    }
+
+    private void queue_storage(Message message, boolean cached) throws IOException {
+        if (cached) p.list_msg_cache.add(message);
+        else p.conn.addmsg(message);
+        message.cleanup();
     }
 
     public void update_assets_Inventory(boolean b) throws IOException {
@@ -307,15 +271,15 @@ public class Item {
         for (int i = 0; i < it.mdakham.length; i++) {
             it.mdakham[i] = Short.parseShort(js5.get(i).toString());
         }
-        it.index = Byte.parseByte(js.get(12).toString());
+        it.index = Short.parseShort(js.get(12).toString());
     }
 
     public boolean add_item_bag3(Item_wear it_add) {
         if (able_bag() > 0) {
-            for (int i = 0; i < bag3.length; i++) {
+            for (int i = 0; i < max_bag; i++) {
                 if (bag3[i] == null) {
                     bag3[i] = it_add;
-                    it_add.index = (byte) i;
+                    it_add.index = (short) i;
                     return true;
                 }
             }
@@ -331,10 +295,10 @@ public class Item {
 
     public boolean add_item_box3(Item_wear it_add) {
         if (able_box() > 0) {
-            for (int i = 0; i < box3.length; i++) {
+            for (int i = 0; i < max_box; i++) {
                 if (box3[i] == null) {
                     box3[i] = it_add;
-                    it_add.index = (byte) i;
+                    it_add.index = (short) i;
                     return true;
                 }
             }
@@ -437,6 +401,7 @@ public class Item {
     }
 
     public boolean add_item_bag47(int type, int id, int num) {
+        if (num <= 0) return false;
         if ((total_item_bag_by_id(type, id) + num) > DataTemplate.MAX_ITEM_IN_BAG) {
             if ((type == 4 && id > 28) || (type == 7)) {
                 ItemBag47 it_select = new ItemBag47();
@@ -463,6 +428,7 @@ public class Item {
                 return true;
             }
         } else {
+            if (able_bag() < 1) return false;
             it_select = new ItemBag47();
             it_select.category = (byte) type;
             it_select.id = (short) id;
@@ -474,7 +440,7 @@ public class Item {
     }
 
     public boolean add_item_box47(int type, int id, int num) {
-        if (num > DataTemplate.MAX_ITEM_IN_BAG) {
+        if (num <= 0 || num > DataTemplate.MAX_ITEM_IN_BAG) {
             return false;
         }
         ItemBag47 it_select = null;
@@ -490,6 +456,7 @@ public class Item {
                 return true;
             }
         } else {
+            if (able_box() < 1) return false;
             it_select = new ItemBag47();
             it_select.category = (byte) type;
             it_select.id = (short) id;

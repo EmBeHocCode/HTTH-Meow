@@ -19,6 +19,10 @@ public class ClientYesNo {
     public static void process(Player p, Message m2) throws IOException {
         short id = m2.reader().readShort();
         byte value = m2.reader().readByte();
+        if (id == InventoryExpansion.CHEST_CONFIRM_ID) {
+            InventoryExpansion.confirmChest(p, value == 0);
+            return;
+        }
         // System.out.println("id " + id);
         // System.out.println("value " + value);
         if (id == 38 && p.data_yesno != null && p.data_yesno.length == 1) {

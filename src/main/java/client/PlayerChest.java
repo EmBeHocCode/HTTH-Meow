@@ -12,11 +12,14 @@ public class PlayerChest {
         short id = m2.reader().readShort();
         byte cat = m2.reader().readByte();
         int num = m2.reader().readInt();
+        if ((act == 1 || act == 2 || act == 4) && (id < 0 || num <= 0)) return;
+        if (cat == 3 && ((act == 1 && id >= p.item.bag3.length)
+                || ((act == 2 || act == 4) && id >= p.item.box3.length))) return;
         if ((act == 1 || act == 2) && cat == 4 && (id == 180 || id == 181 || id == 182)) {
             return;
         }
         if (act == 1) { // cat vao
-            if (p.item.able_box() < 1) {
+            if (p.item.able_box() < 1 && (cat == 3 || p.item.total_item_box_by_id(cat, id) == 0)) {
                 Service.send_box_ThongBao_OK(p, "Rương đã đầy!");
                 return;
             }
@@ -42,8 +45,7 @@ public class PlayerChest {
                             num = DataTemplate.MAX_ITEM_IN_BAG - num_in_box;
                         }
                         if (num > 0) {
-                            p.item.remove_item47(cat, id, num);
-                            p.item.add_item_box47(cat, id, num);
+                            if (p.item.add_item_box47(cat, id, num)) p.item.remove_item47(cat, id, num);
                         } else {
                             Service.send_box_ThongBao_OK(p, "Rương đã đầy!");
                         }
@@ -57,8 +59,8 @@ public class PlayerChest {
             p.item.update_Inventory(-1, false);
             p.item.update_Inventory_box(-1, false);
         } else if (act == 2) { // lay ra
-            if (p.item.able_bag() < 1) {
-                Service.send_box_ThongBao_OK(p, "Rương đã đầy!");
+            if (p.item.able_bag() < 1 && (cat == 3 || p.item.total_item_bag_by_id(cat, id) == 0)) {
+                Service.send_box_ThongBao_OK(p, "Hành trang đã đầy!");
                 return;
             }
             switch (cat) {
@@ -83,8 +85,7 @@ public class PlayerChest {
                             num = DataTemplate.MAX_ITEM_IN_BAG - num_in_bag;
                         }
                         if (num > 0) {
-                            p.item.remove_item47_box(cat, id, num);
-                            p.item.add_item_bag47(cat, id, num);
+                            if (p.item.add_item_bag47(cat, id, num)) p.item.remove_item47_box(cat, id, num);
                         } else {
                             Service.send_box_ThongBao_OK(p, "Rương đã đầy!");
                         }
@@ -98,7 +99,7 @@ public class PlayerChest {
             p.item.update_Inventory(-1, false);
             p.item.update_Inventory_box(-1, false);
         } else if (act == 5) {
-            Service.send_box_ThongBao_OK(p, "Đã mở rộng tối đa");
+            InventoryExpansion.requestChest(p);
         }
     }
 }

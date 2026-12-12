@@ -25,6 +25,7 @@ const receipt = JSON.parse(await readFile('docs/source-import.json', 'utf8'));
 // content-addressed releases have their own publisher/hash validation and may grow on each publication.
 const maintainedAdditions = new Set([
   'src/main/java/core/LiveContentRepository.java', 'src/main/java/core/LiveContentService.java',
+  'src/main/java/client/InventoryExpansion.java',
   'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContent.cs', 'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContent.cs.meta',
   'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContentPackage.cs', 'client/unity/Prj_Unity_Htth/Assets/SRC/LiveContentPackage.cs.meta'
 ]);

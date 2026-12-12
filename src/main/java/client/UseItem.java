@@ -1109,6 +1109,10 @@ public class UseItem {
     }
 
     public static void use_item_potion(Player p, int id) throws IOException {
+        if (id == Item.BAG_HAMMER_ID) {
+            InventoryExpansion.useBagHammer(p);
+            return;
+        }
         int numInBag = p.item.total_item_bag_by_id(4, id);
         if (numInBag > 0) {
             if (use_item_4(p, id)) {

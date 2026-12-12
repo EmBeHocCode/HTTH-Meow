@@ -18,7 +18,7 @@ public class Item_wear {
     public List<Option> option_item_2;
     public byte numLoKham;
     public short[] mdakham;
-    public byte index;
+    public short index;
 
     public void setup_template_by_id(ItemTemplate3 it_temp) {
         if (it_temp != null) {
